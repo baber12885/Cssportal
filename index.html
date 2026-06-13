@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCS Recovery - Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .heavy-bg { background: #0a0f1c; }
+        .glass { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); }
+        .nav-active { background-color: #1e2937; border-left: 4px solid #e11d48; }
+    </style>
+</head>
+<body class="heavy-bg text-slate-200 min-h-screen">
+
+    <!-- LOGIN -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center bg-[#05080f]">
+        <div class="glass border border-slate-700 rounded-3xl p-12 w-full max-w-md">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 mx-auto bg-red-600 rounded-3xl flex items-center justify-center text-5xl mb-6 shadow-inner">₹</div>
+                <h1 class="text-4xl font-bold text-white">CCS Recovery</h1>
+                <p class="text-slate-400 mt-2">Debt Recovery Management System</p>
+            </div>
+            <input id="username" type="text" value="admin@ccsrecovery.in" class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4 mb-4 focus:border-red-500 outline-none">
+            <input id="password" type="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4 mb-8 focus:border-red-500 outline-none">
+            <button onclick="login()" class="w-full bg-red-600 hover:bg-red-700 py-5 rounded-2xl font-semibold text-lg transition">SIGN IN</button>
+        </div>
+    </div>
+
+    <!-- MAIN PANEL -->
+    <div id="admin-panel" class="hidden">
+        <header class="bg-[#0a0f1c] border-b border-slate-700 py-5 px-8 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="bg-red-600 text-white w-11 h-11 rounded-2xl flex items-center justify-center text-3xl font-bold">CCS</div>
+                <div>
+                    <h1 class="text-2xl font-bold">Recovery Portal</h1>
+                    <p class="text-xs text-emerald-400">LIVE • SECURE</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-8">
+                <div onclick="showNotifications()" class="cursor-pointer relative">
+                    <i class="fas fa-bell text-2xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-[10px] px-1.5 rounded-full">2</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right text-sm">
+                        <div class="font-medium">Rahul Sharma</div>
+                        <div class="text-slate-500 text-xs">Senior Recovery Manager</div>
+                    </div>
+                    <button onclick="logout()" class="px-6 py-3 bg-slate-800 hover:bg-red-900/20 rounded-2xl text-sm">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex">
+            <!-- Sidebar -->
+            <div class="w-72 bg-[#0a0f1c] border-r border-slate-700 min-h-screen p-6">
+                <div class="space-y-2">
+                    <button onclick="showSection('dashboard')" class="nav-btn nav-active w-full text-left px-6 py-4 rounded-2xl flex items-center gap-3"><i class="fas fa-tachometer-alt w-5"></i> Dashboard</button>
+                    <button onclick="showSection('generate')" class="nav-btn w-full text-left px-6 py-4 rounded-2xl flex items-center gap-3"><i class="fas fa-link w-5"></i> Generate Link</button>
+                    <button onclick="showSection('customers')" class="nav-btn w-full text-left px-6 py-4 rounded-2xl flex items-center gap-3"><i class="fas fa-users w-5"></i> Customers</button>
+                    <button onclick="showSection('history')" class="nav-btn w-full text-left px-6 py-4 rounded-2xl flex items-center gap-3"><i class="fas fa-history w-5"></i> History</button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 p-10 overflow-auto">
+                <!-- Dashboard -->
+                <div id="dashboard-section" class="section">
+                    <h2 class="text-4xl font-semibold mb-10">Overview</h2>
+                    <div class="grid grid-cols-4 gap-6">
+                        <div class="glass border border-slate-700 rounded-3xl p-8">
+                            <p class="text-slate-400">Total Recovered</p>
+                            <p class="text-5xl font-bold mt-4">₹18.4 Cr</p>
+                            <p class="text-emerald-400 text-sm mt-2">↑ 12.4% this month</p>
+                        </div>
+                        <div class="glass border border-slate-700 rounded-3xl p-8">
+                            <p class="text-slate-400">Active Cases</p>
+                            <p class="text-5xl font-bold mt-4">214</p>
+                        </div>
+                        <div class="glass border border-slate-700 rounded-3xl p-8">
+                            <p class="text-slate-400">Today's Collection</p>
+                            <p class="text-5xl font-bold mt-4 text-emerald-400">₹47.8 L</p>
+                        </div>
+                        <div class="glass border border-slate-700 rounded-3xl p-8">
+                            <p class="text-slate-400">Avg. Recovery Rate</p>
+                            <p class="text-5xl font-bold mt-4 text-red-400">91%</p>
+                        </div>
+                    </div>
+                    <div class="mt-10 glass border border-slate-700 rounded-3xl p-8">
+                        <canvas id="chart" height="110"></canvas>
+                    </div>
+                </div>
+
+                <!-- Generate -->
+                <div id="generate-section" class="section hidden">
+                    <h2 class="text-3xl font-semibold mb-8">New Repayment Link</h2>
+                    <form onsubmit="generateLink(event)" class="glass border border-slate-700 rounded-3xl p-10 max-w-2xl">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="col-span-2">
+                                <label class="block text-sm mb-2">Customer Full Name</label>
+                                <input id="name" required class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Loan ID</label>
+                                <input id="loanid" value="MTL-IND-78492" class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Mobile</label>
+                                <input id="phone" type="tel" required class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Principal (₹)</label>
+                                <input id="principal" type="number" required class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Overdue Days</label>
+                                <input id="days" type="number" value="18" class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Penalty (₹)</label>
+                                <input id="penalty" type="number" value="1850" class="w-full bg-slate-900 border border-slate-600 rounded-2xl px-6 py-4">
+                            </div>
+                        </div>
+                        <button type="submit" class="mt-12 w-full bg-red-600 py-6 rounded-2xl text-xl font-semibold">GENERATE PAYMENT LINK</button>
+                    </form>
+                </div>
+
+                <!-- Customers & History sections similar but cleaner -->
+                <div id="customers-section" class="section hidden">
+                    <h2 class="text-3xl font-semibold mb-6">Active Customers</h2>
+                    <input id="search" onkeyup="filterCustomers()" placeholder="Search name or phone..." class="bg-slate-900 border border-slate-600 w-96 rounded-2xl px-6 py-4 mb-6">
+                    <table class="w-full glass border border-slate-700 rounded-3xl">
+                        <thead class="bg-slate-900">
+                            <tr>
+                                <th class="text-left p-6">Name</th>
+                                <th class="text-left p-6">Loan ID</th>
+                                <th class="text-left p-6">Amount</th>
+                                <th class="text-left p-6">Status</th>
+                                <th class="p-6"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cust-body" class="divide-y divide-slate-700"></tbody>
+                    </table>
+                </div>
+
+                <div id="history-section" class="section hidden">
+                    <h2 class="text-3xl font-semibold mb-8">Recent Activity</h2>
+                    <div id="history-body" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link Generated Modal -->
+    <div id="link-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+        <div class="glass border border-emerald-500 rounded-3xl max-w-md w-full p-10 text-center">
+            <i class="fas fa-check-circle text-6xl text-emerald-400 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Link Generated</h3>
+            <div id="show-link" class="bg-slate-900 p-5 rounded-2xl font-mono text-sm mb-8 break-all"></div>
+            <div class="flex gap-4">
+                <button onclick="copyLink()" class="flex-1 py-5 bg-slate-800 rounded-2xl">Copy</button>
+                <button onclick="sendWhatsApp()" class="flex-1 py-5 bg-emerald-600 rounded-2xl">WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Realistic Payment Page -->
+    <div id="payment-page" class="hidden fixed inset-0 bg-[#0a0f1c] z-[100] flex items-center justify-center">
+        <div class="max-w-lg w-full mx-4 glass border border-slate-600 rounded-3xl overflow-hidden">
+            <div class="bg-gradient-to-r from-red-700 to-rose-600 p-8 text-center">
+                <h3 id="pay-customer" class="text-2xl font-bold"></h3>
+                <p id="pay-loanid" class="text-red-100"></p>
+            </div>
+            <div class="p-8">
+                <div class="flex justify-between mb-8">
+                    <div>Total Due</div>
+                    <div id="pay-total" class="text-3xl font-bold"></div>
+                </div>
+                <button onclick="completePayment()" class="w-full bg-emerald-600 py-8 rounded-3xl text-xl font-semibold mb-4">PAY NOW</button>
+                <div class="text-center text-xs text-slate-400">UPI • Cards • Net Banking • Wallets</div>
+            </div>
+            <div onclick="hidePaymentPage()" class="text-center py-6 text-slate-400 cursor-pointer">← Back</div>
+        </div>
+    </div>
+
+    <script>
+        let currentLink = "";
+        let customers = [];
+        const PASSWORD = "ccsrecovery2026";
+
+        function login() {
+            if (document.getElementById("password").value === PASSWORD) {
+                document.getElementById("login-screen").classList.add("hidden");
+                document.getElementById("admin-panel").classList.remove("hidden");
+                showSection('dashboard');
+                initChart();
+                loadDemoData();
+            } else {
+                alert("Invalid password");
+            }
+        }
+
+        function showSection(sec) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sec + '-section').classList.remove('hidden');
+        }
+
+        function generateLink(e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const amount = document.getElementById("principal").value;
+            const phone = document.getElementById("phone").value;
+
+            const id = "CCS-" + Math.random().toString(36).substring(2,10).toUpperCase();
+            currentLink = `https://secure.ccsrecovery.in/repay/${id}`;
+
+            customers.unshift({name, loanid: id, amount, phone, status: "Link Sent"});
+            document.getElementById("show-link").textContent = currentLink;
+            document.getElementById("link-modal").classList.remove("hidden");
+            loadCustomers();
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(currentLink);
+            alert("Copied");
+        }
+
+        function sendWhatsApp() {
+            const phone = document.getElementById("phone").value || "919876543210";
+            window.open(`https://wa.me/${phone}?text=Pay here: ${currentLink}`);
+        }
+
+        function loadCustomers() {
+            const tbody = document.getElementById("cust-body");
+            tbody.innerHTML = "";
+            customers.forEach(c => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td class="p-6">${c.name}</td>
+                    <td class="p-6 font-mono">${c.loanid}</td>
+                    <td class="p-6">₹${c.amount}</td>
+                    <td class="p-6"><span class="bg-emerald-900 text-emerald-300 px-4 py-1 rounded-full text-xs">${c.status}</span></td>
+                    <td class="p-6"><button onclick="openPayment('${c.name}', '${c.loanid}', ${c.amount})" class="bg-red-600 px-6 py-3 rounded-2xl text-sm">Pay Page</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function openPayment(name, loanid, amount) {
+            document.getElementById("pay-customer").textContent = name;
+            document.getElementById("pay-loanid").textContent = loanid;
+            document.getElementById("pay-total").textContent = `₹${parseInt(amount) + 1850}`;
+            document.getElementById("payment-page").classList.remove("hidden");
+        }
+
+        function hidePaymentPage() {
+            document.getElementById("payment-page").classList.add("hidden");
+        }
+
+        function completePayment() {
+            alert("✅ Payment Successful - Transaction ID: TXN" + Date.now());
+            hidePaymentPage();
+        }
+
+        function filterCustomers() {
+            // Add filter logic if needed
+            loadCustomers();
+        }
+
+        function initChart() {
+            new Chart(document.getElementById("chart"), {
+                type: 'line',
+                data: { labels: ['8','9','10','11','12','13','14'], datasets: [{label:'Recovery', data:[18,25,22,38,29,34,41], borderColor:'#e11d48', tension:0.4}] }
+            });
+        }
+
+        function loadDemoData() {
+            customers = [
+                {name:"Vikram Singh", loanid:"MTL-IND-78492", amount:32500, phone:"9876543210", status:"Link Sent"},
+                {name:"Neha Gupta", loanid:"MTL-IND-67381", amount:18900, phone:"9123456789", status:"Paid"}
+            ];
+            loadCustomers();
+        }
+
+        function showNotifications() { alert("No new notifications"); }
+        function logout() { location.reload(); }
+    </script>
+</body>
+</html>
